@@ -10,20 +10,20 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
-import com.flow.voice.util.SecureStorage
+import com.flow.voice.R
 
 /**
  * Accessibility Service for inserting text at cursor position
  * and managing keyboard switching
  */
 class TextInsertionAccessibilityService : AccessibilityService() {
-    
+
     companion object {
         var isRunning: Boolean = false
             private set
-        
+
         private var previousKeyboardId: String? = null
-        
+
         /**
          * Save current keyboard ID for later restoration
          */
@@ -32,34 +32,30 @@ class TextInsertionAccessibilityService : AccessibilityService() {
             val currentKeyboard = imm.currentInputMethodSubtype?.id
             previousKeyboardId = currentKeyboard
         }
-        
+
         /**
          * Switch back to previous keyboard
          */
         fun switchToPreviousKeyboard(context: Context) {
             val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                imm.switchToPreviousInputMethod(windowToken = null)
+                imm.switchToPreviousInputMethod()
             } else {
-                // Fallback for older devices
-                val currentKeyboard = imm.currentInputMethodSubtype?.id
-                if (previousKeyboardId != null && currentKeyboard != previousKeyboardId) {
-                    imm.setInputMethod(previousKeyboardId!!)
-                }
+                // Fallback for older devices - just show toast
+                Toast.makeText(context, "Please switch keyboard manually", Toast.LENGTH_SHORT).show()
             }
         }
     }
-    
+
     override fun onServiceConnected() {
         super.onServiceConnected()
         isRunning = true
-        
+
         val info = AccessibilityServiceInfo().apply {
             eventTypes = AccessibilityEvent.TYPE_VIEW_FOCUSED or AccessibilityEvent.TYPE_VIEW_CLICKED
             feedbackType = AccessibilityServiceInfo.FEEDBACK_GENERIC
             flags = AccessibilityServiceInfo.DEFAULT or
-                    AccessibilityServiceInfo.FLAG_REQUEST_INPUT_METHOD or
-                    AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
+                    AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
             notificationTimeout = 100
         }
         serviceInfo = info

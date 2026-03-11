@@ -16,8 +16,8 @@ class CerebrasRepository {
     
     companion object {
         private const val BASE_URL = "https://api.cerebras.ai/v1/"
-        private const val SYSTEM_PROMPT = """
-            Format this text with proper punctuation and grammar. 
+        private val SYSTEM_PROMPT = """
+            Format this text with proper punctuation and grammar.
             Keep it concise. Do not add explanations or commentary.
             Just return the formatted text.
         """.trimIndent()

@@ -1,6 +1,6 @@
 # Flow - AI Voice Typing with Floating Overlay
 
-[![Build Status](https://github.com/yourusername/flow/actions/workflows/android-build.yml/badge.svg)](https://github.com/yourusername/flow/actions/workflows/android-build.yml)
+[![Build Status](https://github.com/Fujitoo/flow/actions/workflows/android-build.yml/badge.svg)](https://github.com/Fujitoo/flow/actions/workflows/android-build.yml)
 [![Platform](https://img.shields.io/badge/platform-Android-green.svg)](https://developer.android.com/)
 [![API](https://img.shields.io/badge/API-26%2B-brightgreen.svg)](https://android-arsenal.com/api?level=26)
 
@@ -72,7 +72,7 @@ Flow is an Android app that provides AI-powered voice typing with a floating ove
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/flow.git
+git clone https://github.com/Fujitoo/flow.git
 cd flow
 ```
 
